@@ -1,0 +1,15 @@
+Machine-code emulation with simulated WinCE API (not real hardware)
+PASS: PE MIPS/CE, exact read-only/UI API allowlist, no RWX section
+PASS: Cancel exits before opening a window
+PASS: Smaller display refuses to open
+PASS: Timer failure closes without displaying UI
+PASS: Too-small client area fails closed
+PASS: Registration failure frees GDI resources
+PASS: Entry creates normal non-topmost window, timer and event loop
+PASS: Home paint displays actual Russian text
+PASS: USB tile, path checking, statuses, refresh
+PASS: Media page checks fixed paths only; no app starts
+PASS: Project page is explicitly planned, not simulated hardware support
+PASS: Touch outside controls does nothing
+PASS: Timer and destroy return control to the shell
+PASS: Exit button closes own window only

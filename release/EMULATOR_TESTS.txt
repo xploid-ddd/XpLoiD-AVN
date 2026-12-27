@@ -1,0 +1,15 @@
+PASS PE machine, CE subsystem, and ordinal validation
+PASS Cancel before creating a window
+PASS Normal entry and real MIPS WM_PAINT
+PASS USB tile, path statuses, and changing virtual storage
+PASS Media checks actual fixed paths and refresh
+PASS Project page and ignored tap outside controls
+PASS Exit button and GDI cleanup
+PASS Title bar close and event loop exit
+PASS Auto exit after simulated 180 seconds
+PASS Timer creation failure closes without displaying
+PASS Smaller screen declines to open
+PASS Window creation failure frees resources
+PASS Smaller client area frees resources
+13 browser-engine tests passed. Real CE hardware not tested.
+PASS Browser smoke test (headless Chromium, offline file)
