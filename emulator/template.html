@@ -95,7 +95,7 @@ select{width:100%;padding:10px;border:1px solid #36485b;border-radius:7px;backgr
  <section class="panel"><div class="content warning"><strong>Не эмуляция автомобиля.</strong> USB, драйверы, аудио, камера и аппаратный Bluetooth здесь не работают. GUI-рисование и обработка событий выполняются настоящим MIPS-кодом с моделированием WinCE API.</div></section>
 </aside>
 </div>
-<div class="bottom"><span id="imageInfo">Загрузка встроенной сборки…</span><span>XpLoiD AVN · локальный тестовый стенд</span></div></div>
+<div class="bottom"><span id="imageInfo">Загрузка встроенной сборки…</span><span>XpLoiD AVN · OEM Lab v0.3.0</span></div></div>
 <div id="oemMode" role="tabpanel" hidden>
  <div class="oem-grid">
   <div class="oem-col">
@@ -109,19 +109,24 @@ select{width:100%;padding:10px;border:1px solid #36485b;border-radius:7px;backgr
     <p class="oem-note">NK.bin — ядро. EXE — запуск с точки входа в отдельной модели процесса. DLL анализируется без запуска. PNG/BMP — просмотр файла, а не восстановленное меню.</p>
    </div></section>
    <section class="panel"><div class="panel-heading"><h2>Экран оригинала</h2><span id="oemScreenTag" class="tag">Не запущен</span></div><div class="content">
-    <div class="oem-screen" id="oemScreen"><div><strong>Штатное меню пока недоступно</strong><p class="oem-note">Пробный запуск ядра не реализует драйвер дисплея.</p></div></div>
+    <div class="oem-screen" id="oemScreen"><div><strong>Штатное меню пока недоступно</strong><p class="oem-note">Ядро исполняется, но драйвер дисплея и штатное меню пока не загружены.</p></div></div>
    </div></section>
    <section class="panel"><div class="panel-heading"><h2>Импорты выбранного EXE / DLL</h2></div><div class="oem-imports" id="oemImports">—</div></section>
   </div>
   <div class="oem-col">
    <section class="panel"><div class="panel-heading"><h2>Запуск реального MIPS-кода</h2><span class="tag" id="oemRunState">Ожидание файла</span></div><div class="content">
     <div class="metric-grid"><div class="metric"><small>Выполнено инструкций</small><b id="oemSteps">0</b></div><div class="metric"><small>Program counter</small><b class="mono" id="oemPC">—</b></div><div class="metric"><small>Страниц виртуальной RAM</small><b id="oemRAM">0</b></div><div class="metric"><small>Режим</small><b class="mono" id="oemKind">—</b></div></div>
+    <label class="field-label" for="oemProfile">Аппаратный профиль ядра</label>
+    <select id="oemProfile"><option value="empty">Au13xx · эксперимент, BOOTARGS пустые</option><option value="hardware">Au13xx · без подстановки BOOTARGS</option><option value="strict">Строгий режим v0.2 (без аппаратной модели)</option></select>
+    <p class="oem-note" id="oemProfileNote">Экспериментальная модель: PRId 0x800c8000 (AA), CPU 600 МГц, 32 TLB, 256 МиБ RAM. Частота и объём RAM не измерены на устройстве. Пустой BOOTARGS — заведомо неверная подпись, не оригинальные параметры загрузчика.</p>
+    <div class="metric-grid" style="margin-top:10px"><div class="metric"><small>Записи TLB</small><b id="oemTLB">0</b></div><div class="metric"><small>Исключения MMU</small><b id="oemEx">0</b></div></div>
     <div class="oem-actions"><button id="oemRun" class="primary" disabled>Пробный запуск</button><button id="oemStep" disabled>1 инструкция</button><button id="oemPause" disabled>Пауза</button><button id="oemReset" disabled>Сброс</button></div>
     <div class="oem-status" id="oemBlock">Без образа.</div>
-    <p class="oem-note">Один запуск до 3 млн инструкций; можно продолжить. Неизвестные инструкции, API и аппаратные регистры останавливают исполнение. Это не полная модель Au1300 или WinCE.</p>
+    <p class="oem-note">Один запуск до 12 млн инструкций в режиме Au13xx; можно продолжить после лимита. Неизвестные инструкции, API, RAM и периферия останавливают исполнение. Тайминги, прерывания таймеров и остальные устройства пока не полностью моделируются.</p>
    </div></section>
+   <section class="panel"><div class="panel-heading"><h2>UART · вывод оригинального ядра</h2><span class="tag">Локально</span></div><div class="oem-imports" id="oemUart">—</div><div class="content oem-note">Это данные, которые исполняемая прошивка отправила в виртуальный UART. Они не означают, что Windows CE полностью загрузилась.</div></section>
    <section class="panel"><div class="panel-heading"><h2>Трасса последних инструкций</h2><button id="oemReport" disabled>Сохранить отчёт</button></div><div class="oem-trace" id="oemTrace">—</div></section>
-   <section class="panel"><div class="content warning"><strong>Не являeтся полноценной виртуальной магнитолой.</strong> Программа не подключена к машине. Пробный запуск не загружает настоящее меню, пока не реализованы необходимые регистры, MMU, драйверы и службы. При отказе никакие файлы не меняются.</div></section>
+   <section class="panel"><div class="content warning"><strong>Не является полноценной виртуальной магнитолой.</strong> Программа не подключена к машине. Пробный запуск не загружает настоящее меню, пока не реализованы необходимые регистры, MMU, драйверы и службы. При отказе никакие файлы не меняются.</div></section>
   </div>
  </div>
 </div>

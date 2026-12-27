@@ -23,5 +23,14 @@ PASS ZIP stored member and invalid CRC
 PASS ZIP traversal rejected
 PASS PE imports and actual EXE entrypoint stop at API
 PASS Truncated PE rejected
-11 OEM lab tests passed (synthetic + original project EXE; not full WinCE).
-PASS Chromium offline browser smoke test: local ZIP, BIN stepping/run, PE entry probe, resource preview and custom mode
+PASS Au13xx profile PRId is readable; strict mode still stops
+PASS TLB even and odd pages, ASID, dirty and invalid permissions
+PASS TLB variable 16-KiB pages and global match
+PASS TLB refill vector and ERET retry original instruction
+PASS Little-endian unaligned load pair
+PASS UART scratch, divisor latch, data output and LSR
+PASS GPIC mask and clear, pin configuration, unknown GPIO input stop
+PASS SYS crystal and counter with deterministic clock
+PASS Synthetic BOOTARGS is explicit and invalid signature, strict missing
+20 OEM lab tests passed (synthetic + project EXE; not full WinCE).
+PASS Chromium offline v0.3 smoke test: local NK execution, actual guest UART, TLB, exceptions, reset, strict profile regression, custom shell; no host API execution.
