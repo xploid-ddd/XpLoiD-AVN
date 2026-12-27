@@ -12,4 +12,16 @@ PASS Smaller screen declines to open
 PASS Window creation failure frees resources
 PASS Smaller client area frees resources
 13 browser-engine tests passed. Real CE hardware not tested.
-PASS Browser smoke test (headless Chromium, offline file)
+PASS CRC32 known vector
+PASS BIN header, checksum, record count and entry
+PASS Corrupt BIN rejected
+PASS Actual MIPS branch delay and unsupported CP0 stop
+PASS Unsupported MMIO is a hard stop, not successful boot
+PASS Step budget and repeatable reset
+PASS ZIP UTF8 filenames, deflate and payload CRC
+PASS ZIP stored member and invalid CRC
+PASS ZIP traversal rejected
+PASS PE imports and actual EXE entrypoint stop at API
+PASS Truncated PE rejected
+11 OEM lab tests passed (synthetic + original project EXE; not full WinCE).
+PASS Chromium offline browser smoke test: local ZIP, BIN stepping/run, PE entry probe, resource preview and custom mode

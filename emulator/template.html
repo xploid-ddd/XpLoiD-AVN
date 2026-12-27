@@ -44,15 +44,17 @@ select{width:100%;padding:10px;border:1px solid #36485b;border-radius:7px;backgr
 .log{height:170px;overflow:auto;background:#0d141c;padding:11px 16px;font:12px/1.65 Consolas,"Courier New",monospace;color:#acbdd0;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#40536a #111a24}
 .log-line{border-bottom:1px solid #182530;padding:2px 0}.log-time{color:#66819a;margin-right:8px}
 .bottom{display:flex;justify-content:space-between;gap:10px;color:#8aa0b4;font-size:11px;margin:14px 2px}
-.warning{font-size:12px;color:#a8bed2;line-height:1.55}.warning strong{color:#f0c578}
+.mode-switch{display:flex;gap:8px;align-items:center;margin-bottom:16px}.mode-switch button[aria-selected="true"]{background:#2f82bf;border-color:#509bd4;color:white}.oem-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.oem-col{display:grid;gap:14px;align-content:start}.oem-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.oem-status{padding:14px;background:#0d141e;border:1px solid #263747;border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}.oem-status strong{color:var(--blue)}.oem-file-list{width:100%;margin-top:5px}.oem-screen{display:grid;place-items:center;min-height:180px;padding:24px;text-align:center;background:#090e14;border:1px solid #253343;border-radius:9px;color:var(--muted)}.oem-screen img{max-width:100%;max-height:360px;object-fit:contain;image-rendering:auto}.oem-trace{height:260px;overflow:auto;white-space:pre;line-height:1.55;font:12px/1.6 Consolas,monospace;padding:12px;background:#0d141c;color:#b8cbdd}.oem-imports{height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#0d141c;color:#b8cbdd;font:12px/1.6 Consolas,monospace}.oem-note{font-size:12px;color:var(--muted);margin:8px 0}.oem-title{color:#92caff;font-size:13px;font-weight:600}.panel[hidden],div[hidden]{display:none!important}.warning{font-size:12px;color:#a8bed2;line-height:1.55}.warning strong{color:#f0c578}
 @media(max-width:1050px){main{padding:16px}.workspace{grid-template-columns:minmax(0,1fr) 280px;gap:12px}.screen-wrap{padding:10px}.toolbar{padding:10px}.toolbar small{flex:1;min-width:100px}.bezel{padding:9px}}
-@media(max-width:820px){header{padding:0 15px}.sub{display:none}.workspace{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .panel:last-child{grid-column:1/-1}.screen-wrap{padding:12px}main{padding:12px}.toolbar small{width:100%;flex-basis:100%}.bottom{flex-wrap:wrap}}
+@media(max-width:820px){.oem-grid{grid-template-columns:1fr}header{padding:0 15px}.sub{display:none}.workspace{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .panel:last-child{grid-column:1/-1}.screen-wrap{padding:12px}main{padding:12px}.toolbar small{width:100%;flex-basis:100%}.bottom{flex-wrap:wrap}}
 @media(max-width:520px){.sidebar{grid-template-columns:1fr}.header-state{font-size:10px}.brand{font-size:19px}.toolbar{gap:6px}button,.filebtn{font-size:12px}.display-dialog{padding:5px}.dialog-box{padding:10px}.dialog-box p{font-size:11px;margin:6px 0}.dialog-box h3{font-size:12px}.screen-wrap{padding:5px}.bezel{padding:5px}}
 </style>
 </head>
 <body>
 <header><div class="brand">XpLoiD <strong>AVN</strong><span class="sub">Стенд разработки</span></div><div class="header-state"><span class="dot"></span> Офлайн · без доступа к автомобилю</div></header>
 <main>
+<div class="mode-switch" role="tablist" aria-label="Режим стенда"><button id="modeCustom" role="tab" aria-selected="true" aria-controls="customMode">XpLoiD AVN</button><button id="modeOEM" role="tab" aria-selected="false" aria-controls="oemMode">Штатная магнитола · эксперимент</button></div>
+<div id="customMode" role="tabpanel">
 <div class="workspace">
 <div>
  <section class="panel">
@@ -93,10 +95,40 @@ select{width:100%;padding:10px;border:1px solid #36485b;border-radius:7px;backgr
  <section class="panel"><div class="content warning"><strong>Не эмуляция автомобиля.</strong> USB, драйверы, аудио, камера и аппаратный Bluetooth здесь не работают. GUI-рисование и обработка событий выполняются настоящим MIPS-кодом с моделированием WinCE API.</div></section>
 </aside>
 </div>
-<div class="bottom"><span id="imageInfo">Загрузка встроенной сборки…</span><span>XpLoiD AVN · локальный тестовый стенд</span></div>
+<div class="bottom"><span id="imageInfo">Загрузка встроенной сборки…</span><span>XpLoiD AVN · локальный тестовый стенд</span></div></div>
+<div id="oemMode" role="tabpanel" hidden>
+ <div class="oem-grid">
+  <div class="oem-col">
+   <section class="panel"><div class="panel-heading"><h1>Штатная прошивка</h1><span class="tag">Только чтение</span></div><div class="content">
+    <p>Открой свой ZIP-архив магнитолы, отдельный NK.bin или EXE. Файлы остаются на компьютере.</p>
+    <div class="oem-actions"><label class="filebtn">Открыть архив / BIN / EXE<input id="oemFile" type="file" accept=".zip,.bin,.exe,.dll,.png,.bmp"></label><button id="oemClear">Закрыть образ</button></div>
+    <div id="oemArchiveInfo" class="oem-status" role="status">Образ не загружен</div>
+    <label class="field-label" for="oemSelect">Файл внутри архива</label><select id="oemSelect" class="oem-file-list" disabled><option>Сначала открой архив</option></select>
+    <div class="oem-actions"><button id="oemLoad" disabled>Открыть выбранный файл</button></div>
+    <div class="oem-status" id="oemInfo">Нет выбранного файла.</div>
+    <p class="oem-note">NK.bin — ядро. EXE — запуск с точки входа в отдельной модели процесса. DLL анализируется без запуска. PNG/BMP — просмотр файла, а не восстановленное меню.</p>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Экран оригинала</h2><span id="oemScreenTag" class="tag">Не запущен</span></div><div class="content">
+    <div class="oem-screen" id="oemScreen"><div><strong>Штатное меню пока недоступно</strong><p class="oem-note">Пробный запуск ядра не реализует драйвер дисплея.</p></div></div>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Импорты выбранного EXE / DLL</h2></div><div class="oem-imports" id="oemImports">—</div></section>
+  </div>
+  <div class="oem-col">
+   <section class="panel"><div class="panel-heading"><h2>Запуск реального MIPS-кода</h2><span class="tag" id="oemRunState">Ожидание файла</span></div><div class="content">
+    <div class="metric-grid"><div class="metric"><small>Выполнено инструкций</small><b id="oemSteps">0</b></div><div class="metric"><small>Program counter</small><b class="mono" id="oemPC">—</b></div><div class="metric"><small>Страниц виртуальной RAM</small><b id="oemRAM">0</b></div><div class="metric"><small>Режим</small><b class="mono" id="oemKind">—</b></div></div>
+    <div class="oem-actions"><button id="oemRun" class="primary" disabled>Пробный запуск</button><button id="oemStep" disabled>1 инструкция</button><button id="oemPause" disabled>Пауза</button><button id="oemReset" disabled>Сброс</button></div>
+    <div class="oem-status" id="oemBlock">Без образа.</div>
+    <p class="oem-note">Один запуск до 3 млн инструкций; можно продолжить. Неизвестные инструкции, API и аппаратные регистры останавливают исполнение. Это не полная модель Au1300 или WinCE.</p>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Трасса последних инструкций</h2><button id="oemReport" disabled>Сохранить отчёт</button></div><div class="oem-trace" id="oemTrace">—</div></section>
+   <section class="panel"><div class="content warning"><strong>Не являeтся полноценной виртуальной магнитолой.</strong> Программа не подключена к машине. Пробный запуск не загружает настоящее меню, пока не реализованы необходимые регистры, MMU, драйверы и службы. При отказе никакие файлы не меняются.</div></section>
+  </div>
+ </div>
+</div>
 </main>
 <script>
 /*__MIPS_ENGINE__*/
+/*__OEM_ENGINE__*/
 </script>
 <script>
 'use strict';
@@ -165,5 +197,8 @@ $('screen').addEventListener('pointerup',e=>{if(!bench?.visible||!bench.window)r
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(bench?.wait?.kind==='dialog')bench.answer(false);else bench?.close()}});
 setInterval(()=>{const n=performance.now(),dt=n-lastClock;lastClock=n;if(bench?.timer)bench.tick(dt);update()},250);
 draw();update();start();
+</script>
+<script>
+/*__OEM_UI__*/
 </script>
 </body></html>
